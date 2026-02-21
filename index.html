@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDP Junior - 7-dars: Pythonda Kutubxonalar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Montserrat', sans-serif; background-color: #ffffff; overflow: hidden; touch-action: pan-y; }
+        .text-pdp-cyan { color: #00D1D1; }
+        .bg-pdp-cyan { background-color: #00D1D1; }
+        .text-pdp-dark { color: #0F172A; }
+        .bg-pdp-dark { background-color: #0F172A; }
+
+        .slider-window { width: 100%; height: calc(100vh - 80px); position: relative; overflow: hidden; }
+        .slides-wrapper { display: flex; width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .slide { min-width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; box-sizing: border-box; text-align: center; overflow-y: auto; position: relative; }
+
+        /* Branding Logo Fixed */
+        .pdp-logo-fixed { position: fixed; top: 15px; left: 24px; z-index: 100; display: flex; align-items: center; gap: 12px; pointer-events: none; }
+        .pdp-logo-circle { width: 45px; height: 45px; background: #00D1D1; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .pdp-logo-icon { width: 28px; height: 14px; background: #0F172A; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 2px; }
+        .pdp-logo-text { display: flex; flex-direction: column; line-height: 0.9; }
+
+        /* Code Block Styles */
+        .code-block { font-family: 'Fira Code', monospace; background-color: #1e1e1e; color: #d4d4d4; padding: 1.5rem; border-radius: 1rem; text-align: left; position: relative; width: 100%; max-width: 700px; margin: 1rem 0; font-size: 1rem; border: 1px solid #333; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+
+        /* Terminal Mockup */
+        .terminal-window { background: #0c0c0c; border-radius: 8px; width: 100%; max-width: 700px; padding: 0; overflow: hidden; font-family: 'Fira Code', monospace; border: 1px solid #333; margin-top: 1rem; text-align: left; }
+        .terminal-header { background: #333; padding: 8px 16px; display: flex; align-items: center; gap: 8px; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .terminal-body { padding: 16px; color: #cccccc; font-size: 0.9rem; min-height: 150px; }
+        .blink-cursor { animation: blink 1s step-end infinite; }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* Library Cards */
+        .lib-card { background: white; border: 2px solid #e2e8f0; border-radius: 1.5rem; padding: 2rem; transition: 0.3s; display: flex; flex-direction: column; items-center; width: 220px; }
+        .lib-card:hover { border-color: #00D1D1; transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,209,209,0.15); }
+
+        /* Interactive Fruit Cards */
+        .fruit-card {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+        .fruit-card:hover {
+            transform: scale(1.15) rotate(2deg);
+            border-color: #00D1D1;
+            box-shadow: 0 20px 30px -10px rgba(0, 209, 209, 0.3);
+            background-color: #f0fdfd;
+        }
+
+        /* Homework Scroll */
+        .scroll-container { width: 100%; max-width: 900px; height: 500px; overflow-y: auto; padding: 1rem; scroll-behavior: smooth; }
+        .card-item { background: white; padding: 1.5rem; border-radius: 1.2rem; border: 1px solid #e2e8f0; text-align: left; transition: 0.3s; margin-bottom: 1rem; }
+        .card-item:hover { border-color: #00D1D1; box-shadow: 0 10px 20px rgba(0,209,209,0.05); }
+
+        /* PyCharm Bottom Bar Mockup */
+        .pycharm-bar { background: #2b2d30; display: flex; align-items: center; padding: 0 10px; height: 30px; font-family: sans-serif; font-size: 11px; color: #afb1b3; border-top: 1px solid #1e1f22; width: 100%; max-width: 700px; border-radius: 0 0 8px 8px; }
+        .pycharm-item { padding: 0 12px; height: 100%; display: flex; align-items: center; cursor: pointer; }
+        .pycharm-item.active { background: #4e5254; color: #dfe1e5; border-bottom: 2px solid #00D1D1; }
+        .pycharm-item:hover { background: #393b40; }
+
+        .syntax-k { color: #569cd6; font-weight: bold; } /* keyword def, import */
+        .syntax-f { color: #dcdcaa; } /* function */
+        .syntax-s { color: #ce9178; } /* string */
+        .syntax-c { color: #6a9955; font-style: italic; } /* comment */
+        .syntax-n { color: #b5cea8; } /* number */
+        .syntax-lib { color: #4ec9b0; } /* Library Class */
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #00D1D1; border-radius: 10px; }
+    </style>
+</head>
+<body class="flex flex-col h-screen overflow-hidden">
+
+    <!-- Fixed Logo -->
+    <div class="pdp-logo-fixed">
+        <div class="pdp-logo-circle">
+            <div class="pdp-logo-icon">
+                <span class="text-[8px] text-[#00D1D1] font-bold mt-[-2px] ml-[-1px]">&gt;_</span>
+            </div>
+        </div>
+        <div class="pdp-logo-text">
+            <span class="text-pdp-dark font-black text-xl tracking-tighter">PDP</span>
+            <span class="text-pdp-cyan font-bold text-sm tracking-tight">Junior</span>
+        </div>
+    </div>
+
+    <!-- Header Controls -->
+    <header class="h-[80px] w-full flex items-center justify-end px-6 md:px-12 bg-white z-50 shrink-0 border-b border-gray-100">
+        <div class="flex gap-4 items-center">
+            <button onclick="prevSlide()" class="w-10 h-10 rounded-full border border-gray-200 text-gray-400 hover:border-pdp-cyan hover:text-pdp-cyan flex items-center justify-center transition-all">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <span id="slide-counter" class="text-sm font-bold text-gray-400 min-w-[70px] text-center">1 / 15</span>
+            <button onclick="nextSlide()" class="w-10 h-10 rounded-full bg-pdp-cyan text-white shadow-lg flex items-center justify-center transition-all active:scale-90">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="slider-window" id="touchArea">
+        <div class="slides-wrapper" id="slidesWrapper">
+
+            <!-- Slide 1: Intro -->
+            <div class="slide">
+                <div class="space-y-4">
+                    <span class="px-4 py-1 bg-cyan-50 text-pdp-cyan rounded-full text-xs font-bold border border-cyan-100 uppercase tracking-widest">Dars 7</span>
+                    <h1 class="text-5xl md:text-7xl font-black text-pdp-dark leading-tight">Pythonda<br><span class="text-pdp-cyan">Kutubxonalar</span></h1>
+                </div>
+                <div class="mt-12 flex gap-6">
+                    <div class="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 text-3xl animate-bounce" style="animation-delay: 0s"><i class="fas fa-book"></i></div>
+                    <div class="w-16 h-16 bg-yellow-100 rounded-xl flex items-center justify-center text-yellow-600 text-3xl animate-bounce" style="animation-delay: 0.1s"><i class="fas fa-cube"></i></div>
+                    <div class="w-16 h-16 bg-red-100 rounded-xl flex items-center justify-center text-red-600 text-3xl animate-bounce" style="animation-delay: 0.2s"><i class="fas fa-clock"></i></div>
+                </div>
+            </div>
+
+            <!-- Slide 2: Definition -->
+            <div class="slide bg-slate-50">
+                <h2 class="text-4xl font-bold text-pdp-dark mb-8">Kutubxona nima?</h2>
+                <div class="max-w-3xl text-center">
+                    <p class="text-xl text-gray-600 leading-relaxed mb-8">
+                        Kutubxona (Library) — bu dasturlashda <span class="text-pdp-cyan font-bold">qayta ishlanadigan kodlar</span>, funksiyalar va classlar yig'indisidir.
+                    </p>
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border-l-8 border-pdp-cyan text-left">
+                        <p class="font-medium text-lg text-pdp-dark"><i class="fas fa-info-circle text-pdp-cyan mr-2"></i> Oddiy qilib aytganda:</p>
+                        <p class="text-gray-500 mt-2">Ma'lum bir vazifani (masalan: o'yin yaratish, rasm chizish, vaqtni o'lchash) bajaradigan tayyor kodlar jamlanmasi.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3: Examples -->
+            <div class="slide">
+                <h2 class="text-3xl font-bold text-pdp-dark mb-12">Mashhur Kutubxonalar</h2>
+                <div class="flex flex-wrap justify-center gap-8">
+                    <div class="lib-card">
+                        <i class="fas fa-gamepad text-5xl text-purple-500 mb-4"></i>
+                        <h3 class="font-bold text-xl">PyGame</h3>
+                        <p class="text-xs text-gray-400 mt-2">O'yinlar yaratish uchun</p>
+                    </div>
+                    <div class="lib-card">
+                        <i class="fas fa-robot text-5xl text-blue-500 mb-4"></i>
+                        <h3 class="font-bold text-xl">Aiogram</h3>
+                        <p class="text-xs text-gray-400 mt-2">Telegram botlar uchun</p>
+                    </div>
+                    <div class="lib-card">
+                        <i class="fas fa-eye text-5xl text-green-500 mb-4"></i>
+                        <h3 class="font-bold text-xl">OpenCV</h3>
+                        <p class="text-xs text-gray-400 mt-2">Kamera va rasmlar uchun</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4: Random Library -->
+            <div class="slide bg-blue-50">
+                <div class="px-6 py-2 bg-blue-600 text-white rounded-full font-bold text-sm mb-6">Built-in Library (Ichki)</div>
+                <h2 class="text-4xl font-black text-pdp-dark mb-6">1. Random kutubxonasi</h2>
+                <p class="text-gray-600 mb-8 max-w-2xl">Tasodifiy sonlar chiqarish va yaratish uchun ishlatiladi.</p>
+
+                <div class="code-block">
+                    <span class="syntax-k">import</span> random<br><br>
+                    <span class="syntax-c"># 1 dan 10 gacha bo'lgan ixtiyoriy son</span><br>
+                    taxminiy_son = random.<span class="syntax-f">randint</span>(<span class="syntax-n">1</span>, <span class="syntax-n">10</span>)<br>
+                    <span class="syntax-f">print</span>(taxminiy_son)
+                </div>
+
+                <div class="mt-6 flex gap-4">
+                    <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center font-bold text-gray-400">1</div>
+                    <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center font-bold text-gray-400">...</div>
+                    <div class="w-12 h-12 bg-pdp-cyan text-white rounded-lg flex items-center justify-center font-bold text-xl shadow-lg animate-bounce">7</div>
+                    <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center font-bold text-gray-400">...</div>
+                    <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center font-bold text-gray-400">10</div>
+                </div>
+            </div>
+
+            <!-- Slide 5: Random Choice (UPDATED HOVER) -->
+            <div class="slide bg-blue-50">
+                <h2 class="text-3xl font-bold text-pdp-dark mb-6">random.choice()</h2>
+                <p class="text-gray-600 mb-6">Ro'yxat ichidan bitta tasodifiy elementni tanlab beradi.</p>
+
+                <div class="code-block">
+                    <span class="syntax-k">import</span> random<br><br>
+                    mevalar = [<span class="syntax-s">"olma"</span>, <span class="syntax-s">"banan"</span>, <span class="syntax-s">"olcha"</span>]<br>
+                    tanlov = random.<span class="syntax-f">choice</span>(mevalar)<br>
+                    <span class="syntax-f">print</span>(tanlov)
+                </div>
+
+                <div class="mt-8 grid grid-cols-3 gap-6">
+                    <div class="fruit-card p-6 bg-white rounded-xl border-2 border-gray-100 text-center shadow-md">
+                        <div class="text-4xl mb-2">🍎</div>
+                        <div class="font-bold text-gray-600">Olma</div>
+                    </div>
+                    <div class="fruit-card p-6 bg-yellow-50 rounded-xl border-2 border-yellow-100 text-center shadow-md">
+                        <div class="text-4xl mb-2">🍌</div>
+                        <div class="font-bold text-gray-600">Banan</div>
+                    </div>
+                    <div class="fruit-card p-6 bg-white rounded-xl border-2 border-gray-100 text-center shadow-md">
+                        <div class="text-4xl mb-2">🍒</div>
+                        <div class="font-bold text-gray-600">Olcha</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 6: Mustaqil Ish 1 (UPDATED CONTENT) -->
+            <div class="slide bg-yellow-50">
+                <div class="max-w-4xl w-full">
+                    <div class="flex items-center gap-4 mb-8 justify-center">
+                         <div class="w-12 h-12 bg-yellow-400 rounded-xl flex items-center justify-center text-white text-2xl shadow-lg">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h2 class="text-4xl font-black text-pdp-dark">Mustaqil Ish</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Randint Tasks -->
+                        <div class="bg-white p-6 rounded-2xl shadow-lg border-l-8 border-pdp-cyan">
+                            <h3 class="font-bold text-lg mb-3 text-pdp-dark"><i class="fas fa-dice text-pdp-cyan mr-2"></i>randint() misollar:</h3>
+                            <ul class="space-y-3 text-sm text-gray-600">
+                                <li class="flex items-start gap-2">
+                                    <span class="font-bold text-pdp-cyan">1.</span>
+                                    <span><b>15</b> dan <b>50</b> gacha bo'lgan ixtiyoriy sonni chiqaring.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="font-bold text-pdp-cyan">2.</span>
+                                    <span><b>1000</b> dan <b>9999</b> gacha bo'lgan tasodifiy parolni (PIN kod) yarating.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Choice Tasks -->
+                        <div class="bg-white p-6 rounded-2xl shadow-lg border-l-8 border-yellow-400">
+                            <h3 class="font-bold text-lg mb-3 text-pdp-dark"><i class="fas fa-list-ul text-yellow-400 mr-2"></i>choice() misollar:</h3>
+                            <ul class="space-y-3 text-sm text-gray-600">
+                                <li class="flex items-start gap-2">
+                                    <span class="font-bold text-yellow-400">1.</span>
+                                    <span>Do'staringiz ismlaridan iborat ro'yxat tuzib, bugun kim doskaga chiqishini aniqlang.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="font-bold text-yellow-400">2.</span>
+                                    <span>["Oq", "Qora", "Qizil"] mashina ranglaridan bittasini tanlab bering.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 7: External Libraries Logic -->
+            <div class="slide bg-slate-900 text-white">
+                <h2 class="text-4xl font-black mb-6">Tashqi Kutubxonalar</h2>
+                <div class="flex flex-col md:flex-row gap-8 items-center max-w-4xl">
+                    <div class="bg-white/10 p-6 rounded-2xl flex-1 border border-white/20">
+                        <i class="fas fa-box-open text-4xl text-yellow-400 mb-4"></i>
+                        <h3 class="font-bold text-xl mb-2">Ichki (Built-in)</h3>
+                        <p class="text-sm text-gray-400">Python bilan birga o'rnatilgan bo'ladi. <br> (Masalan: random, math)</p>
+                    </div>
+                    <i class="fas fa-arrow-right text-2xl text-gray-500 hidden md:block"></i>
+                    <div class="bg-pdp-cyan/20 p-6 rounded-2xl flex-1 border border-pdp-cyan/50 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-red-500 text-xs px-2 py-1 font-bold">YUKLASH KERAK</div>
+                        <i class="fas fa-cloud-download-alt text-4xl text-pdp-cyan mb-4"></i>
+                        <h3 class="font-bold text-xl mb-2">Tashqi (External)</h3>
+                        <p class="text-sm text-gray-300">Bulutdan yuklab olish kerak. <br> Terminalda <code>pip install</code> ishlatiladi.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 8: Terminal Setup & Install (COMBINED & FIXED) -->
+            <div class="slide bg-slate-50">
+                <h2 class="text-3xl font-bold text-pdp-dark mb-4">Kutubxonani o'rnatish</h2>
+
+                <!-- Step 1: Locate Terminal -->
+                <div class="w-full max-w-3xl mb-6">
+                    <p class="text-gray-600 mb-2 font-bold text-left"><span class="bg-pdp-dark text-white w-6 h-6 rounded-full inline-flex items-center justify-center text-xs mr-2">1</span> Terminalni oching:</p>
+                    <div class="relative w-full bg-[#2b2d30] rounded-lg p-2 border border-gray-600">
+                        <div class="absolute -top-3 left-[140px] animate-bounce z-10">
+                            <i class="fas fa-arrow-down text-2xl text-red-500 drop-shadow-lg"></i>
+                        </div>
+                        <div class="pycharm-bar bg-transparent border-none h-auto p-0">
+                             <div class="pycharm-item"><i class="fas fa-check-square mr-2"></i>TODO</div>
+                             <div class="pycharm-item active text-white bg-[#4e5254] border-b-2 border-pdp-cyan"><i class="fas fa-terminal mr-2"></i>Terminal</div>
+                             <div class="pycharm-item"><i class="fab fa-python mr-2"></i>Packages</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Install Command -->
+                <div class="w-full max-w-3xl">
+                     <p class="text-gray-600 mb-2 font-bold text-left"><span class="bg-pdp-dark text-white w-6 h-6 rounded-full inline-flex items-center justify-center text-xs mr-2">2</span> Buyruqni yozing:</p>
+                     <div class="terminal-window shadow-xl w-full">
+                        <div class="terminal-header">
+                            <div class="dot bg-red-500"></div><div class="dot bg-yellow-500"></div><div class="dot bg-green-500"></div>
+                            <span class="text-gray-500 text-xs ml-2">Local</span>
+                        </div>
+                        <div class="terminal-body">
+                            <div class="flex flex-wrap">
+                                <span class="text-green-500 mr-2">(venv) PS C:\Project></span>
+                                <span class="text-white typing-effect">pip install colorama</span>
+                            </div>
+                            <div class="text-gray-400 text-xs mt-2 animate-pulse">
+                                Installing collected packages: colorama...<br>
+                                <span class="text-green-400">Successfully installed colorama-0.4.6</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 9: Colorama Library -->
+            <div class="slide">
+                <h2 class="text-4xl font-black text-pdp-dark mb-2">2. Colorama</h2>
+                <p class="text-gray-500 mb-6">Konsoldagi matn rangini o'zgartirish uchun.</p>
+
+                <div class="code-block">
+                    <span class="syntax-k">from</span> colorama <span class="syntax-k">import</span> Fore<br><br>
+                    <span class="syntax-f">print</span>(Fore.RED + <span class="syntax-s">"Hello World!"</span>)<br>
+                    <span class="syntax-f">print</span>(Fore.GREEN + <span class="syntax-s">"PDP Junior"</span>)<br>
+                    <span class="syntax-c"># Rangni asl holiga qaytarish:</span><br>
+                    <span class="syntax-f">print</span>(Fore.RESET + <span class="syntax-s">"Oddiy matn"</span>)
+                </div>
+
+                <div class="terminal-window mt-4" style="max-width: 500px; min-height: 100px;">
+                    <div class="terminal-header"><span class="text-gray-500 text-xs">Output</span></div>
+                    <div class="terminal-body font-bold text-lg">
+                        <div style="color: #ef4444;">Hello World!</div>
+                        <div style="color: #22c55e;">PDP Junior</div>
+                        <div style="color: #cccccc;">Oddiy matn</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 10: Mustaqil Ish 2 (UPDATED COLORS) -->
+            <div class="slide bg-yellow-50">
+                <div class="max-w-3xl w-full">
+                    <h2 class="text-3xl font-black text-pdp-dark mb-8">Mustaqil Ish</h2>
+                    <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-200 text-left space-y-6">
+                        <p class="font-medium text-gray-700 text-lg">Quyidagi matnlarni berilgan ranglarda chiqaring:</p>
+                        <ul class="space-y-4 font-mono text-lg">
+                            <li class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border border-gray-100">
+                                <span class="w-6 h-6 rounded-full bg-green-500 shadow-sm flex-shrink-0"></span>
+                                <span><span class="text-green-600 font-bold">"I'm Python developer"</span> — yashil rangda</span>
+                            </li>
+                            <li class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border border-gray-100">
+                                <span class="w-6 h-6 rounded-full bg-blue-500 shadow-sm flex-shrink-0"></span>
+                                <span><span class="text-blue-600 font-bold">"I like Python"</span> — ko'k rangda</span>
+                            </li>
+                            <li class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border border-gray-100">
+                                <span class="w-6 h-6 rounded-full bg-red-500 shadow-sm flex-shrink-0"></span>
+                                <span><span class="text-red-600 font-bold">"I love Mom !"</span> — qizil rangda</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 11: Pillow Library (UPDATED VISUALS) -->
+            <div class="slide bg-pink-50">
+                <div class="flex items-center gap-4 mb-4">
+                    <h2 class="text-4xl font-black text-pdp-dark">3. Pillow (PIL)</h2>
+                    <span class="bg-pink-500 text-white px-3 py-1 rounded text-xs font-bold">TASHQI</span>
+                </div>
+                <p class="text-gray-600 mb-6">Rasmlar bilan ishlash uchun ishlatiladi.</p>
+
+                <!-- Mock Terminal Install Command -->
+                <div class="w-full max-w-[500px] bg-black text-gray-300 font-mono text-sm p-4 rounded-lg mb-6 text-left border border-gray-700 shadow-xl">
+                    <div class="flex">
+                        <span class="text-green-500 mr-2">(venv) PS C:\Users\PDP></span>
+                        <span class="text-white typing-effect">pip install pillow</span>
+                    </div>
+                    <div class="text-gray-500 text-xs mt-2">
+                        Successfully installed pillow-10.2.0
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <span class="syntax-k">from</span> PIL <span class="syntax-k">import</span> Image<br><br>
+                    rasm = Image.<span class="syntax-f">open</span>(<span class="syntax-s">"pdp.png"</span>)<br>
+                    rasm.<span class="syntax-f">show</span>()
+                </div>
+
+                <div class="mt-4 p-2 bg-white rounded shadow-lg rotate-2 hover:rotate-0 transition-all duration-500">
+                     <!-- Placeholder image using placeholder service -->
+                    <img src="https://placehold.co/300x150/00D1D1/FFFFFF?text=PDP+Junior+Image" alt="Mock Output" class="rounded border border-gray-200">
+                </div>
+            </div>
+
+            <!-- Slide 12: Time Library -->
+            <div class="slide">
+                <h2 class="text-4xl font-black text-pdp-dark mb-6">4. Time kutubxonasi</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-4xl">
+                    <!-- Sleep -->
+                    <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-lg">
+                        <h3 class="font-bold text-xl text-pdp-cyan mb-2">sleep()</h3>
+                        <p class="text-xs text-gray-500 mb-4">Dasturni biroz vaqtga to'xtatib turadi (uxlatadi).</p>
+                        <div class="code-block text-xs m-0 w-full">
+                            <span class="syntax-k">from</span> time <span class="syntax-k">import</span> sleep<br>
+                            <span class="syntax-f">print</span>(1)<br>
+                            <span class="syntax-f">sleep</span>(3) <span class="syntax-c"># 3 soniya kutish</span><br>
+                            <span class="syntax-f">print</span>(2)
+                        </div>
+                    </div>
+
+                    <!-- Ctime -->
+                    <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-lg">
+                        <h3 class="font-bold text-xl text-pdp-cyan mb-2">ctime()</h3>
+                        <p class="text-xs text-gray-500 mb-4">Hozirgi vaqt va sanani qaytaradi.</p>
+                        <div class="code-block text-xs m-0 w-full">
+                            <span class="syntax-k">from</span> time <span class="syntax-k">import</span> ctime<br>
+                            <span class="syntax-f">print</span>(ctime())
+                        </div>
+                        <div class="mt-3 p-3 bg-black text-green-400 font-mono text-xs rounded" id="realTimeClock">
+                            Fri Mar 15 19:58:52 2024
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 13: NEW Main Homework (Based on Image) -->
+            <div class="slide bg-slate-50 !items-start !justify-start">
+                <div class="max-w-4xl w-full mx-auto p-12 pt-20">
+                    <div class="flex items-center gap-4 mb-8 border-b-4 border-pdp-cyan pb-4">
+                        <i class="fas fa-tasks text-4xl text-pdp-cyan"></i>
+                        <h2 class="text-5xl font-black text-pdp-dark tracking-tighter">Asosiy Vazifa</h2>
+                    </div>
+
+                    <div class="scroll-container">
+                        <div class="card-item border-l-4 border-pdp-cyan">
+                            <h4 class="font-bold text-lg mb-2 flex items-center gap-2"><span class="bg-pdp-dark text-white w-6 h-6 rounded-full flex items-center justify-center text-sm">1</span> Loyiha ochish</h4>
+                            <p class="text-gray-600 text-sm">Har bir o'quvchi <b>yangi python nomli papka</b> ochib, Pycharm yordamida yangi interpreter (virtual muhit) yarating.</p>
+                        </div>
+
+                        <div class="card-item border-l-4 border-pdp-cyan">
+                            <h4 class="font-bold text-lg mb-2 flex items-center gap-2"><span class="bg-pdp-dark text-white w-6 h-6 rounded-full flex items-center justify-center text-sm">2</span> Kutubxonalarni o'rnatish</h4>
+                            <p class="text-gray-600 text-sm">Yangi yaratilgan virtual muhitga darsda o'tilgan kutubxonalarni (colorama, pillow) qayta yuklab oling.</p>
+                        </div>
+
+                        <div class="card-item border-l-4 border-yellow-400">
+                            <h4 class="font-bold text-lg mb-2 flex items-center gap-2"><span class="bg-yellow-400 text-white w-6 h-6 rounded-full flex items-center justify-center text-sm">3</span> Randint</h4>
+                            <p class="text-gray-600 text-sm"><code>randint()</code> methodidan foydalanib <b>100 dan 999 gacha</b> bo'lgan sonlarni orasidan taxminiy sonlar qaytaring.</p>
+                        </div>
+
+                        <div class="card-item border-l-4 border-yellow-400">
+                            <h4 class="font-bold text-lg mb-2 flex items-center gap-2"><span class="bg-yellow-400 text-white w-6 h-6 rounded-full flex items-center justify-center text-sm">4</span> Choice</h4>
+                            <p class="text-gray-600 text-sm"><code>choice()</code> methodidan foydalanib sinfdagi <b>kamida 5 ta o'quvchini</b> ismini taxminiy ko'rinishda qaytaring.</p>
+                        </div>
+
+                         <div class="card-item border-l-4 border-red-500">
+                            <h4 class="font-bold text-lg mb-2 flex items-center gap-2"><span class="bg-red-500 text-white w-6 h-6 rounded-full flex items-center justify-center text-sm">5</span> Colorama Matn</h4>
+                            <p class="text-gray-600 text-sm mb-2">Ushbu matnni chiqaring: "Men Shohruh Abdurahmonov PDP Juniorda Python dasturchisiman".</p>
+                            <ul class="text-xs bg-gray-100 p-2 rounded text-gray-700 space-y-1">
+                                <li>"Shohruh" -> <span class="text-green-600 font-bold">Yashil</span></li>
+                                <li>"Abdurahmonov" -> <span class="text-red-600 font-bold">Qizil</span></li>
+                                <li>"PDP Junior" -> <span class="text-blue-600 font-bold">Ko'k</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="card-item border-l-4 border-pink-500">
+                            <h4 class="font-bold text-lg mb-2 flex items-center gap-2"><span class="bg-pink-500 text-white w-6 h-6 rounded-full flex items-center justify-center text-sm">6</span> Pillow Rasm</h4>
+                            <p class="text-gray-600 text-sm">Pillow kutubxonasi yordamida PDP Junior rasmini (yoki istalgan rasmni) kod yordamida ekranga chiqaring.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 14: Extra Homework (Old homework moved here) -->
+             <div class="slide bg-white">
+                <div class="max-w-4xl w-full mx-auto p-12 pt-20">
+                    <div class="flex items-center gap-4 mb-8">
+                        <i class="fas fa-star text-4xl text-yellow-400"></i>
+                        <h2 class="text-5xl font-black text-pdp-dark tracking-tighter">Extra Homework</h2>
+                    </div>
+
+                    <div class="scroll-container !h-[400px]">
+                        <div class="card-item border border-gray-200 hover:border-yellow-400">
+                            <h4 class="font-bold text-lg mb-2">1. Tasodifiy Rang</h4>
+                            <p class="text-gray-600 text-sm">Colorama va Choice ni birlashtiring. Dastur har safar ishga tushganda matn tasodifiy rangda (Qizil, Yashil yoki Sariq) chiqsin.</p>
+                        </div>
+                        <div class="card-item border border-gray-200 hover:border-yellow-400">
+                            <h4 class="font-bold text-lg mb-2">2. Soat Dasturi</h4>
+                            <p class="text-gray-600 text-sm">While True tsikli va sleep() yordamida har soniyada vaqtni yangilab ko'rsatadigan "Raqamli soat" qiling.</p>
+                        </div>
+                        <div class="card-item border border-gray-200 hover:border-yellow-400">
+                            <h4 class="font-bold text-lg mb-2">3. Lotereya O'yini</h4>
+                            <p class="text-gray-600 text-sm">1 dan 100 gacha bo'lgan 3 ta tasodifiy "yutuqli" raqamni aniqlang va foydalanuvchi kiritgan raqam bilan solishtiring.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 15: Final -->
+            <div class="slide">
+                <div class="w-32 h-32 bg-pdp-cyan rounded-full flex items-center justify-center mb-8 shadow-2xl shadow-cyan-100 animate-pulse">
+                    <i class="fas fa-check-double text-5xl text-white"></i>
+                </div>
+                <h1 class="text-6xl font-black text-pdp-dark mb-6">Dars tugadi!</h1>
+                <p class="text-xl text-gray-400 max-w-lg leading-relaxed mb-10">
+                    Bugun siz kutubxonalar bilan ishlashni va Python imkoniyatlarini kengaytirishni o'rgandingiz.
+                </p>
+                <div class="flex gap-4">
+                    <button onclick="currentSlide=0; update()" class="bg-pdp-dark text-white px-10 py-4 rounded-full font-bold shadow-lg hover:bg-slate-800 transition-all active:scale-95">
+                        BOSHIGA QAYTISH
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        let currentSlide = 0;
+        const wrapper = document.getElementById('slidesWrapper');
+        const counter = document.getElementById('slide-counter');
+        const total = document.querySelectorAll('.slide').length;
+        const timeDisplay = document.getElementById('realTimeClock');
+
+        function update() {
+            wrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+            counter.innerText = `${currentSlide + 1} / ${total}`;
+
+            // Real time clock animation for Slide 12 (index 11)
+            if(currentSlide === 11) {
+                timeDisplay.innerText = new Date().toString().slice(0, 24);
+            }
+        }
+
+        function nextSlide() { if(currentSlide < total - 1) { currentSlide++; update(); } }
+        function prevSlide() { if(currentSlide > 0) { currentSlide--; update(); } }
+
+        document.addEventListener('keydown', (e) => {
+            if(e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if(e.key === 'ArrowLeft') prevSlide();
+        });
+
+        // Touch swipe support
+        let touchStartX = 0;
+        const touchArea = document.getElementById('touchArea');
+        touchArea.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; });
+        touchArea.addEventListener('touchend', e => {
+            let touchEndX = e.changedTouches[0].screenX;
+            if (touchStartX - touchEndX > 50) nextSlide();
+            if (touchEndX - touchStartX > 50) prevSlide();
+        });
+
+        update();
+    </script>
+</body>
+</html>
